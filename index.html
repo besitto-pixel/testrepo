@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>2025 제주 감귤 축제 — 3D 발표</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0a0a14;overflow:hidden;font-family:'Noto Sans KR',sans-serif;}
+#c{display:block;width:100vw;height:100vh;}
+#ui{position:fixed;inset:0;pointer-events:none;z-index:10;}
+
+#panel{
+  position:absolute;right:0;top:0;bottom:60px;width:50%;
+  background:rgba(8,8,18,0.9);backdrop-filter:blur(20px);
+  border-left:1px solid rgba(255,255,255,0.07);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:44px 48px;
+  opacity:0;transition:opacity 0.55s ease;pointer-events:none;
+}
+#panel.show{opacity:1;}
+.ey{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#F5A623;font-weight:600;margin-bottom:12px;}
+.pt{font-family:'Noto Serif KR',serif;font-size:clamp(20px,2.8vw,36px);font-weight:900;color:#F5F5F8;line-height:1.25;margin-bottom:16px;}
+.pt .a{color:#F07B1D;}
+.pd{width:38px;height:3px;background:linear-gradient(90deg,#F07B1D,#F5A623);border-radius:2px;margin-bottom:18px;}
+.pb{font-size:13px;color:#8888a8;line-height:1.8;}
+.pb strong{color:#C8C8DC;}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;}
+.sc{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:7px;padding:12px 14px;border-left:3px solid #F07B1D;}
+.sc.g{border-left-color:#3DAA72;}
+.sct{font-size:12px;font-weight:700;color:#F5F5F8;margin-bottom:3px;}
+.scd{font-size:11px;color:#6B6B8A;line-height:1.5;}
+.br{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.bl{font-size:11px;color:#8888a8;width:120px;text-align:right;flex-shrink:0;}
+.bt{flex:1;height:7px;background:rgba(255,255,255,0.07);border-radius:4px;overflow:hidden;}
+.bf{height:100%;background:linear-gradient(90deg,#F07B1D,#F5A623);border-radius:4px;}
+.bf.g{background:linear-gradient(90deg,#3DAA72,#5AC98A);}
+.bv{font-size:10px;color:#F5A623;width:88px;flex-shrink:0;}
+.sr{display:grid;grid-template-columns:66px 1fr;margin-bottom:7px;border-radius:6px;overflow:hidden;}
+.sd{background:#F07B1D;color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:9px 4px;text-align:center;}
+.si{background:rgba(255,255,255,0.04);padding:9px 12px;font-size:11.5px;color:#8888a8;line-height:1.65;}
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px;}
+.ec{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:7px;padding:14px;}
+.en{font-family:'Noto Serif KR',serif;font-size:26px;font-weight:900;color:#F5A623;margin-bottom:2px;}
+.en.g{color:#5AC98A;}
+.el{font-size:11px;color:#6B6B8A;}
+.tl{display:flex;flex-direction:column;position:relative;margin-top:10px;}
+.tl::before{content:'';position:absolute;left:48px;top:8px;bottom:8px;width:1px;background:rgba(255,255,255,0.07);}
+.ti{display:grid;grid-template-columns:48px 1fr;padding:8px 0;}
+.tt{font-size:10px;font-weight:700;color:#F07B1D;text-align:right;padding-right:14px;padding-top:1px;}
+.tdot{position:absolute;left:42px;width:13px;height:13px;background:#F07B1D;border-radius:50%;border:2px solid #0a0a14;margin-top:2px;}
+.tdot.g{background:#3DAA72;}
+.tc{padding-left:24px;font-size:11.5px;color:#8888a8;line-height:1.6;}
+
+#nav{
+  position:absolute;bottom:0;left:0;right:0;height:60px;
+  background:rgba(6,6,14,0.97);backdrop-filter:blur(12px);
+  border-top:1px solid rgba(255,255,255,0.05);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;pointer-events:all;
+}
+.nb{background:none;border:1px solid rgba(255,255,255,0.13);color:#C8C8DC;
+  font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;
+  padding:8px 22px;border-radius:24px;cursor:pointer;transition:all 0.2s;}
+.nb:hover:not([disabled]){background:#F07B1D;border-color:#F07B1D;color:white;}
+.nb[disabled]{opacity:0.2;cursor:default;}
+#pw{display:flex;align-items:center;gap:12px;}
+#ct{font-size:12px;color:#555570;min-width:52px;text-align:center;}
+#pgb{width:150px;height:3px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden;}
+#pgf{height:100%;background:linear-gradient(90deg,#F07B1D,#F5A623);border-radius:2px;transition:width 0.4s ease;}
+#st{position:absolute;top:18px;left:22px;font-size:11px;color:rgba(255,255,255,0.28);letter-spacing:1px;pointer-events:none;}
+#logo{position:absolute;top:16px;right:24px;font-size:11px;color:rgba(255,255,255,0.13);letter-spacing:2px;}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  <div id="st">🍊 로딩 중...</div>
+  <div id="logo">제주특별자치도청</div>
+  <div id="panel"><div id="pc"></div></div>
+  <div id="nav">
+    <button class="nb" id="PB" disabled>&#9664; 이전</button>
+    <div id="pw">
+      <span id="ct">1 / 17</span>
+      <div id="pgb"><div id="pgf" style="width:5.9%"></div></div>
+    </div>
+    <button class="nb" id="NB">다음 &#9654;</button>
+  </div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ────────────────── SLIDES ────────────────── */
+const SLIDES=[
+ {ey:'제주특별자치도청 · 관광정책과 · 2025',ti:'2025 제주 <span class="a">감귤 축제</span><br>기획 발표',
+  bo:'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"><span style="padding:5px 14px;border:1px solid rgba(240,123,29,0.4);border-radius:20px;font-size:11px;color:#F5A623;">🍊 3박 4일</span><span style="padding:5px 14px;border:1px solid rgba(240,123,29,0.4);border-radius:20px;font-size:11px;color:#F5A623;">📍 제주대학교</span><span style="padding:5px 14px;border:1px solid rgba(240,123,29,0.4);border-radius:20px;font-size:11px;color:#F5A623;">💰 예산 2억 원</span></div><p style="margin-top:14px;">문화관광체육국 관광정책과 발표 자료입니다.</p>'},
+ {ey:'목차',ti:'오늘 <span class="a">발표 순서</span>',
+  bo:'<div class="sg"><div class="sc"><div class="sct">01 행사 개요 및 목적</div></div><div class="sc"><div class="sct">02 행사 장소</div></div><div class="sc"><div class="sct">03 행사 일정 (3박 4일)</div></div><div class="sc"><div class="sct">04 프로그램 구성</div></div><div class="sc"><div class="sct">05 예산 상세 계획</div></div><div class="sc g"><div class="sct">06 기대 효과 및 일정</div></div></div>'},
+ {ey:'Section 01',ti:'행사 <span class="a">개요</span>',bo:'<p>2025 제주 감귤 축제의<br>기본 정보와 추진 배경을 소개합니다.</p>'},
+ {ey:'행사 개요',ti:'행사 <span class="a">기본 정보</span>',
+  bo:'<div style="display:flex;flex-direction:column;gap:7px;margin-top:8px;"><div style="display:grid;grid-template-columns:82px 1fr;background:rgba(255,255,255,0.03);border-radius:6px;overflow:hidden;"><div style="background:rgba(240,123,29,0.15);padding:9px 11px;font-size:10px;font-weight:700;color:#F07B1D;display:flex;align-items:center;">행사명</div><div style="padding:9px 13px;font-size:12.5px;color:#C8C8DC;display:flex;align-items:center;"><strong>2025 제주 감귤 축제</strong></div></div><div style="display:grid;grid-template-columns:82px 1fr;background:rgba(255,255,255,0.03);border-radius:6px;overflow:hidden;"><div style="background:rgba(240,123,29,0.15);padding:9px 11px;font-size:10px;font-weight:700;color:#F07B1D;display:flex;align-items:center;">기간</div><div style="padding:9px 13px;font-size:12.5px;color:#C8C8DC;display:flex;align-items:center;">3박 4일 (일정 추후 확정)</div></div><div style="display:grid;grid-template-columns:82px 1fr;background:rgba(255,255,255,0.03);border-radius:6px;overflow:hidden;"><div style="background:rgba(240,123,29,0.15);padding:9px 11px;font-size:10px;font-weight:700;color:#F07B1D;display:flex;align-items:center;">장소</div><div style="padding:9px 13px;font-size:12.5px;color:#C8C8DC;display:flex;align-items:center;">제주대학교 아라캠퍼스</div></div><div style="display:grid;grid-template-columns:82px 1fr;background:rgba(255,255,255,0.03);border-radius:6px;overflow:hidden;border:1px solid rgba(240,123,29,0.3);"><div style="background:rgba(240,123,29,0.22);padding:9px 11px;font-size:10px;font-weight:700;color:#F07B1D;display:flex;align-items:center;">총 예산</div><div style="padding:9px 13px;font-size:14px;color:#F5A623;font-weight:700;display:flex;align-items:center;">200,000,000원</div></div></div>'},
+ {ey:'행사 목적',ti:'왜 <span class="a">감귤 축제</span>인가?',
+  bo:'<div class="sg"><div class="sc"><div class="sct">🏅 브랜드 가치 제고</div><div class="scd">제주 감귤의 우수성 홍보 및 전국적 인지도 향상</div></div><div class="sc"><div class="sct">📈 지역 경제 활성화</div><div class="scd">도내외 관광객 유치 통한 지역 상권 활성화</div></div><div class="sc g"><div class="sct">🌾 농가 판로 확대</div><div class="scd">직거래 장터 운영으로 생산 농가 수익 증대</div></div><div class="sc g"><div class="sct">🎭 관광 콘텐츠 개발</div><div class="scd">체험형 콘텐츠로 관광객 체류 기간 연장</div></div></div>'},
+ {ey:'Section 02',ti:'행사 <span class="a">장소</span>',bo:'<p>제주대학교 아라캠퍼스 —<br>접근성과 공간 규모 모두 최적의 선택입니다.</p>'},
+ {ey:'행사 장소',ti:'📍 제주대학교 <span class="a">아라캠퍼스</span>',
+  bo:'<div style="display:flex;flex-direction:column;gap:7px;margin-top:8px;"><div style="background:rgba(255,255,255,0.03);border-radius:6px;padding:11px 14px;"><div style="font-size:9px;color:#6B6B8A;letter-spacing:1px;margin-bottom:3px;">주소</div><div style="font-size:12.5px;color:#C8C8DC;">제주특별자치도 제주시 제주대학로 102</div></div><div style="background:rgba(255,255,255,0.03);border-radius:6px;padding:11px 14px;"><div style="font-size:9px;color:#6B6B8A;letter-spacing:1px;margin-bottom:3px;">주요 특징</div><div style="font-size:12.5px;color:#C8C8DC;">넓은 잔디 광장 · 대형 주차장 완비 · 대중교통 연계 우수</div></div><div style="background:rgba(255,255,255,0.03);border-radius:6px;padding:11px 14px;border:1px solid rgba(240,123,29,0.3);"><div style="font-size:9px;color:#6B6B8A;letter-spacing:1px;margin-bottom:3px;">부스 수용 규모</div><div style="font-size:14px;color:#F5A623;font-weight:700;">100동 이상 설치 가능</div></div></div>'},
+ {ey:'Section 03',ti:'행사 <span class="a">일정</span>',bo:'<p>3박 4일, 일차별 핵심 프로그램 구성입니다.</p>'},
+ {ey:'행사 일정',ti:'3박 4일 <span class="a">일정 계획</span>',
+  bo:'<div style="margin-top:8px;"><div class="sr"><div class="sd">1일차</div><div class="si">· 개막식 및 환영 행사<br>· 감귤 품종 전시관 개관 · 포토존 운영</div></div><div class="sr"><div class="sd" style="background:#D06A10;">2일차</div><div class="si">· 감귤 수확 체험 (모형 과수원)<br>· 감귤 요리 경연대회 · 어린이 농업 체험</div></div><div class="sr"><div class="sd" style="background:#B85D0E;">3일차</div><div class="si">· 감귤 가공식품 박람회<br>· 농가 직거래 장터 · 야간 감귤 빛 축제</div></div><div class="sr"><div class="sd" style="background:#3DAA72;">4일차</div><div class="si">· 감귤 씨앗 나눔 행사<br>· 폐막식 및 경품 추첨</div></div></div>'},
+ {ey:'Section 04',ti:'프로그램 <span class="a">구성</span>',bo:'<p>전시·체험·판매·문화 4개 카테고리로<br>다양한 볼거리와 즐길거리를 제공합니다.</p>'},
+ {ey:'프로그램 구성',ti:'행사 프로그램 <span class="a">4대 카테고리</span>',
+  bo:'<div class="sg"><div class="sc"><div class="sct">🌿 전시·체험</div><div class="scd">품종 전시관, 수확 체험, 쥬스·잼 만들기, 어린이 농부 학교</div></div><div class="sc"><div class="sct">🛒 판매·직거래</div><div class="scd">농가 직거래 장터, 감귤 가공식품 박람회, 도내 기업 부스</div></div><div class="sc g"><div class="sct">🎤 문화·공연</div><div class="scd">개·폐막 공연, 제주 민속 공연, 야간 미디어아트 빛 축제</div></div><div class="sc g"><div class="sct">🏆 경연·이벤트</div><div class="scd">감귤 요리 경연대회, 씨앗 나눔, 경품 추첨 이벤트</div></div></div>'},
+ {ey:'Section 05',ti:'예산 <span class="a">상세 계획</span>',bo:'<p>총 2억 원, 6개 항목으로 세분화하여<br>효율적으로 집행합니다.</p>'},
+ {ey:'예산 총괄',ti:'예산 <span class="a">항목별 배분</span>',
+  bo:'<div style="text-align:center;margin-bottom:14px;"><div style="font-family:\'Noto Serif KR\',serif;font-size:34px;font-weight:900;color:#F5A623;">200,000,000<span style="font-size:14px;color:#6B6B8A;"> 원</span></div><div style="font-size:10px;color:#6B6B8A;margin-top:3px;">전액 도비 · 6개 항목</div></div><div class="br"><div class="bl">① 행사 운영비</div><div class="bt"><div class="bf" style="width:45%"></div></div><div class="bv">3,000만 · 15%</div></div><div class="br"><div class="bl">② 시설 및 장비</div><div class="bt"><div class="bf" style="width:100%"></div></div><div class="bv">6,600만 · 33%</div></div><div class="br"><div class="bl">③ 홍보·마케팅</div><div class="bt"><div class="bf" style="width:42%"></div></div><div class="bv">2,800만 · 14%</div></div><div class="br"><div class="bl">④ 프로그램 운영</div><div class="bt"><div class="bf" style="width:61%"></div></div><div class="bv">4,000만 · 20%</div></div><div class="br"><div class="bl">⑤ 안전·위생</div><div class="bt"><div class="bf g" style="width:17%"></div></div><div class="bv" style="color:#5AC98A;">1,100만 · 5.5%</div></div><div class="br"><div class="bl">⑥ 예비비</div><div class="bt"><div class="bf g" style="width:38%"></div></div><div class="bv" style="color:#5AC98A;">2,500만 · 12.5%</div></div>'},
+ {ey:'예산 상세',ti:'항목별 <span class="a">세부 내역</span>',
+  bo:'<div style="font-size:11.5px;color:#8888a8;line-height:1.85;"><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><div style="background:rgba(255,255,255,0.03);border-radius:6px;padding:9px 12px;border-left:2px solid #F07B1D;"><div style="color:#F07B1D;font-size:9px;font-weight:700;margin-bottom:3px;">① 운영비 30,000,000원</div>대행사 용역 2,000만 · 인력비 800만 · 보험 200만</div><div style="background:rgba(255,255,255,0.03);border-radius:6px;padding:9px 12px;border-left:2px solid #F07B1D;"><div style="color:#F07B1D;font-size:9px;font-weight:700;margin-bottom:3px;">② 시설·장비 66,000,000원</div>무대·부스 3,500만 · 음향·조명·미디어 3,100만</div><div style="background:rgba(255,255,255,0.03);border-radius:6px;padding:9px 12px;border-left:2px solid #F07B1D;"><div style="color:#F07B1D;font-size:9px;font-weight:700;margin-bottom:3px;">③ 홍보 28,000,000원</div>온라인·방송 1,500만 · 인쇄·기념품·PR 1,300만</div><div style="background:rgba(255,255,255,0.03);border-radius:6px;padding:9px 12px;border-left:2px solid #F07B1D;"><div style="color:#F07B1D;font-size:9px;font-weight:700;margin-bottom:3px;">④ 프로그램 40,000,000원</div>개·폐막 공연 2,000만 · 체험·경연·경품 2,000만</div><div style="background:rgba(255,255,255,0.03);border-radius:6px;padding:9px 12px;border-left:2px solid #3DAA72;"><div style="color:#3DAA72;font-size:9px;font-weight:700;margin-bottom:3px;">⑤ 안전·위생 11,000,000원</div>안전요원 500만 · 의료 300만 · 청소 300만</div><div style="background:rgba(255,255,255,0.03);border-radius:6px;padding:9px 12px;border-left:2px solid #3DAA72;"><div style="color:#3DAA72;font-size:9px;font-weight:700;margin-bottom:3px;">⑥ 예비비 25,000,000원</div>비상 상황 대응 및 예산 초과분 처리</div></div></div>'},
+ {ey:'Section 06',ti:'기대 효과 및<br><span class="a">추진 일정</span>',bo:'<p>행사를 통해 얻을 수 있는 성과와<br>앞으로의 추진 계획을 공유합니다.</p>'},
+ {ey:'기대 효과',ti:'행사 <span class="a">기대 효과</span>',
+  bo:'<div class="eg"><div class="ec"><div class="en">1,000</div><div class="el">명 예상 방문객</div><div style="font-size:10px;color:#555570;margin-top:5px;">3박 4일 목표 방문객</div></div><div class="ec"><div class="en" style="font-size:20px;">브랜드↑</div><div class="el">전국 인지도 강화</div><div style="font-size:10px;color:#555570;margin-top:5px;">방송·SNS 집중 홍보</div></div><div class="ec"><div class="en g">직접</div><div class="el">농가 매출 증대</div><div style="font-size:10px;color:#555570;margin-top:5px;">직거래 장터 연계</div></div><div class="ec"><div class="en g">체류↑</div><div class="el">관광 파급 효과</div><div style="font-size:10px;color:#555570;margin-top:5px;">숙박·식음 연계 소비</div></div></div>'},
+ {ey:'추진 일정 · 마무리',ti:'향후 <span class="a">추진 일정</span>',
+  bo:'<div class="tl"><div class="ti"><div class="tt">D-90</div><div style="position:relative;"><div class="tdot"></div></div><div class="tc" style="padding-left:22px;">행사 대행사 선정 및 계약 체결</div></div><div class="ti"><div class="tt">D-60</div><div style="position:relative;"><div class="tdot"></div></div><div class="tc" style="padding-left:22px;">홍보물 제작 · 온라인 홍보 개시</div></div><div class="ti"><div class="tt">D-30</div><div style="position:relative;"><div class="tdot"></div></div><div class="tc" style="padding-left:22px;">시설 설치 · 부스 최종 확정</div></div><div class="ti"><div class="tt">D-7</div><div style="position:relative;"><div class="tdot"></div></div><div class="tc" style="padding-left:22px;">리허설 · 안전 점검 완료</div></div><div class="ti"><div class="tt">D-Day</div><div style="position:relative;"><div class="tdot g"></div></div><div class="tc" style="padding-left:22px;"><strong style="color:#C8C8DC;">🎉 행사 개막!</strong></div></div><div class="ti"><div class="tt">D+7</div><div style="position:relative;"><div class="tdot" style="background:#333350;box-shadow:none;"></div></div><div class="tc" style="padding-left:22px;">결과 보고서 제출</div></div></div><div style="margin-top:14px;padding:10px 14px;border:1px solid rgba(240,123,29,0.25);border-radius:7px;text-align:center;"><div style="font-size:9px;color:#6B6B8A;margin-bottom:3px;">담당부서</div><div style="font-size:12px;color:#F5A623;font-weight:600;">문화관광체육국 관광정책과</div></div>'},
+];
+
+const TOTAL=SLIDES.length;
+let curSlide=0;
+let locked=false;
+
+const SPEECH=['안녕하세요! 감귤이에요 🍊','오늘 순서를 알려드릴게요!','개요 섹션입니다!','행사 정보 소개할게요!','목적을 말씀드릴게요!','장소 섹션이에요!','제주대학교입니다!','일정 섹션이에요!','3박 4일 구성입니다!','프로그램 섹션!','다양한 프로그램이에요!','예산 섹션!','예산 총괄입니다!','상세 내역이에요!','효과 섹션입니다!','기대 효과예요!','잘 부탁드립니다! 🍊'];
+
+/* ── THREE SETUP ── */
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x0a0a14,0.03);
+
+const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,0.1,200);
+camera.position.set(0,8,18);
+camera.lookAt(0,1.5,-2);
+
+window.addEventListener('resize',()=>{
+  renderer.setSize(innerWidth,innerHeight);
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+});
+
+/* lights */
+scene.add(new THREE.AmbientLight(0x223355,1.4));
+const sun=new THREE.DirectionalLight(0xffeedd,2.2);
+sun.position.set(5,12,8); sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+sun.shadow.camera.left=-20; sun.shadow.camera.right=20;
+sun.shadow.camera.top=15;  sun.shadow.camera.bottom=-15;
+sun.shadow.camera.far=80;
+scene.add(sun);
+const fill=new THREE.PointLight(0xF07B1D,2.5,18);
+fill.position.set(-4,4,2); scene.add(fill);
+const rimLight=new THREE.DirectionalLight(0x3DAA72,0.7);
+rimLight.position.set(-8,6,-5);
+scene.add(rimLight);
+
+/* floor + grid */
+const flr=new THREE.Mesh(new THREE.PlaneGeometry(60,40),new THREE.MeshLambertMaterial({color:0x111120}));
+flr.rotation.x=-Math.PI/2; flr.receiveShadow=true; scene.add(flr);
+scene.add(new THREE.GridHelper(60,30,0x1a1a2e,0x141424));
+
+function box(w,h,d,col,x,y,z,shd=true){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:col}));
+  m.position.set(x,y+h/2,z);
+  if(shd){m.castShadow=true;m.receiveShadow=true;}
+  scene.add(m); return m;
+}
+
+/* stage */
+box(12,0.3,7,0x1a1a2e,0,0,-6);
+box(12.2,0.05,7.2,0xF07B1D,0,0.3,-6,false);
+box(1.4,2.2,0.9,0x1e1e30,0,0.3,-4);
+box(11,5.5,0.15,0x0d0d1e,0,0.3,-9.4);
+const bd=new THREE.Mesh(new THREE.PlaneGeometry(10.4,5.0),new THREE.MeshBasicMaterial({color:0x12122a}));
+bd.position.set(0,3.1,-9.3); scene.add(bd);
+[-5.5,5.5].forEach(x=>{
+  box(0.4,5,0.4,0x1a1a2e,x,0.3,-9.4);
+  box(0.7,0.15,0.7,0xF07B1D,x,5.3,-9.4,false);
+  const pl=new THREE.PointLight(0xF07B1D,1.2,5);
+  pl.position.set(x,5.5,-9.2); scene.add(pl);
+});
+for(let r=0;r<3;r++) for(let c=-4;c<=4;c++){
+  box(0.6,0.08,0.5,0x151525,c*1.2,0,4+r*1.4);
+  box(0.6,0.6,0.08,0x1a1a2e,c*1.2,0.38,4.2+r*1.4);
+}
+const sp1=new THREE.SpotLight(0xffeedd,3.5,22,Math.PI/8,0.3,1.5);
+sp1.position.set(-3,12,-3); sp1.target.position.set(0,0.3,-4); sp1.castShadow=true;
+scene.add(sp1); scene.add(sp1.target);
+const sp2=new THREE.SpotLight(0xF07B1D,1.8,18,Math.PI/10,0.5,2);
+sp2.position.set(3,10,-2); sp2.target.position.set(0,0.3,-4);
+scene.add(sp2); scene.add(sp2.target);
+
+/* particles */
+const pG=new THREE.BufferGeometry();
+const pA=new Float32Array(120*3);
+for(let i=0;i<120;i++){pA[i*3]=(Math.random()-.5)*50;pA[i*3+1]=Math.random()*14;pA[i*3+2]=(Math.random()-.5)*28;}
+pG.setAttribute('position',new THREE.BufferAttribute(pA,3));
+const ptcl=new THREE.Points(pG,new THREE.PointsMaterial({color:0xF5A623,size:0.07,transparent:true,opacity:0.45}));
+scene.add(ptcl);
+
+/* ── CHARACTER ── */
+const cg=new THREE.Group(); scene.add(cg);
+const bodyM=new THREE.Mesh(new THREE.SphereGeometry(0.55,16,12),new THREE.MeshLambertMaterial({color:0xF07B1D}));
+bodyM.scale.y=1.05; bodyM.position.y=0.7; bodyM.castShadow=true; cg.add(bodyM);
+const bumpM=new THREE.Mesh(new THREE.SphereGeometry(0.12,8,8),new THREE.MeshLambertMaterial({color:0xD06A10}));
+bumpM.position.set(0,1.22,0); cg.add(bumpM);
+const leafM=new THREE.Mesh(new THREE.SphereGeometry(0.1,6,6),new THREE.MeshLambertMaterial({color:0x3DAA72}));
+leafM.scale.set(2.2,0.4,0.8); leafM.position.set(0.08,1.32,0); leafM.rotation.z=0.3; cg.add(leafM);
+[-0.18,0.18].forEach(x=>{
+  const e=new THREE.Mesh(new THREE.SphereGeometry(0.065,8,8),new THREE.MeshLambertMaterial({color:0x1a0a00}));
+  e.position.set(x,0.82,0.48); cg.add(e);
+  const s=new THREE.Mesh(new THREE.SphereGeometry(0.025,6,6),new THREE.MeshBasicMaterial({color:0xffffff}));
+  s.position.set(x+0.02,0.85,0.53); cg.add(s);
+});
+const smM=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.025,6,12,Math.PI*0.7),new THREE.MeshLambertMaterial({color:0x8B3A00}));
+smM.position.set(0,0.6,0.5); smM.rotation.z=Math.PI; smM.rotation.x=-0.2; cg.add(smM);
+
+/* arms — CylinderGeometry only (r128 compatible) */
+const armG=new THREE.CylinderGeometry(0.07,0.06,0.42,8);
+const armM=new THREE.MeshLambertMaterial({color:0xE86A0A});
+const LA=new THREE.Mesh(armG,armM); LA.position.set(-0.7,0.65,0.05); LA.rotation.z=1.1;  LA.castShadow=true; cg.add(LA);
+const RA=new THREE.Mesh(armG,armM); RA.position.set(0.7,0.65,0.05);  RA.rotation.z=-1.1; RA.castShadow=true; cg.add(RA);
+const legG=new THREE.CylinderGeometry(0.09,0.07,0.45,8);
+const legM2=new THREE.MeshLambertMaterial({color:0xC45E00});
+const LL=new THREE.Mesh(legG,legM2); LL.position.set(-0.22,0.16,0); LL.castShadow=true; cg.add(LL);
+const RL=new THREE.Mesh(legG,legM2); RL.position.set(0.22,0.16,0);  RL.castShadow=true; cg.add(RL);
+[-0.22,0.22].forEach(x=>{
+  const f=new THREE.Mesh(new THREE.SphereGeometry(0.1,8,6),legM2);
+  f.scale.set(1.3,0.6,1.5); f.position.set(x,-0.04,0.06); cg.add(f);
+});
+
+/* speech bubble */
+const bub=document.createElement('div');
+bub.style.cssText='position:fixed;background:white;color:#1a0a00;padding:7px 13px;border-radius:18px;font-size:12px;font-weight:700;pointer-events:none;opacity:0;transition:opacity 0.3s;white-space:nowrap;z-index:20;box-shadow:0 4px 16px rgba(0,0,0,0.35);transform:translate(-50%,-100%);';
+document.body.appendChild(bub);
+let bubT=null;
+function showBub(txt){
+  clearTimeout(bubT);
+  bub.textContent=txt; bub.style.opacity='1';
+  bubT=setTimeout(()=>{bub.style.opacity='0';},2800);
+}
+
+/* ── CHARACTER MOVEMENT ── */
+const PODIUM=new THREE.Vector3(0,0,-3.8);
+const WPTS=[
+  new THREE.Vector3(-4,0,-2),new THREE.Vector3(-3,0,-6),
+  new THREE.Vector3(3,0,-5), new THREE.Vector3(4,0,-2),
+  new THREE.Vector3(0,0,-1),
+];
+const charPos=new THREE.Vector3(0,0,2);
+cg.position.set(0,0,2);
+let dest=WPTS[0].clone();
+// state: 'wander'|'toWander'|'toPodium'|'presenting'
+let state='wander';
+let wIdx=0;
+let runT=0;
+let pendingIdx=-1;
+let podiumReached=false;
+
+function sendToPodium(idx){
+  state='toPodium';
+  dest=PODIUM.clone();
+  pendingIdx=idx;
+  podiumReached=false;
+  document.getElementById('st').textContent='🍊 감귤이 연단으로 이동 중...';
+}
+
+/* ── SLIDE LOGIC ── */
+function openPanel(idx){
+  const s=SLIDES[idx];
+  document.getElementById('pc').innerHTML=
+    '<div class="ey">'+s.ey+'</div>'+
+    '<div class="pt">'+s.ti+'</div>'+
+    '<div class="pd"></div>'+
+    '<div class="pb">'+s.bo+'</div>';
+  document.getElementById('panel').classList.add('show');
+  document.getElementById('ct').textContent=(idx+1)+' / '+TOTAL;
+  document.getElementById('pgf').style.width=((idx+1)/TOTAL*100)+'%';
+  document.getElementById('PB').disabled=(idx===0);
+  document.getElementById('NB').disabled=(idx===TOTAL-1);
+  document.getElementById('st').textContent='🎤 발표 중 — 슬라이드 '+(idx+1)+'/'+TOTAL;
+  showBub(SPEECH[idx]||'발표합니다!');
+}
+
+function goSlide(dir){
+  if(locked) return;
+  const next=Math.max(0,Math.min(TOTAL-1,curSlide+dir));
+  if(next===curSlide) return;
+  locked=true;
+  curSlide=next;
+
+  document.getElementById('panel').classList.remove('show');
+  bub.style.opacity='0';
+
+  // run to a wander point first
+  state='toWander';
+  wIdx=Math.floor(Math.random()*WPTS.length);
+  dest=WPTS[wIdx].clone();
+  podiumReached=false;
+  document.getElementById('st').textContent='🍊 감귤이 이동 중...';
+
+  setTimeout(()=>sendToPodium(curSlide), 800);
+  setTimeout(()=>{ locked=false; }, 2200);
+}
+
+/* button bindings — inside module, no onclick attribute needed */
+document.getElementById('PB').addEventListener('click',()=>goSlide(-1));
+document.getElementById('NB').addEventListener('click',()=>goSlide(1));
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') goSlide(1);
+  if(e.key==='ArrowLeft' ||e.key==='ArrowUp')   goSlide(-1);
+});
+
+/* ── ANIMATION LOOP ── */
+const clock=new THREE.Clock();
+
+function animate(){
+  requestAnimationFrame(animate);
+  const t=clock.getElapsedTime();
+
+  ptcl.rotation.y=t*0.018;
+  fill.intensity=2.2+Math.sin(t*1.6)*0.5;
+
+  /* movement */
+  const diff=new THREE.Vector3().subVectors(dest,charPos);
+  const dist=diff.length();
+
+  if(dist>0.1){
+    const spd=0.08;
+    diff.normalize();
+    charPos.addScaledVector(diff,spd);
+    cg.position.set(charPos.x,0,charPos.z);
+
+    const ta=Math.atan2(diff.x,diff.z);
+    cg.rotation.y+=(ta-cg.rotation.y)*0.18;
+
+    runT+=0.28;
+    cg.position.y=Math.abs(Math.sin(runT))*0.16;
+    LL.rotation.x= Math.sin(runT)*0.65;
+    RL.rotation.x=-Math.sin(runT)*0.65;
+    LA.rotation.z=1.1+Math.sin(runT)*0.5;
+    RA.rotation.z=-(1.1+Math.sin(runT+Math.PI)*0.5);
+
+  } else {
+    /* arrived */
+    cg.position.set(charPos.x,0,charPos.z);
+    LL.rotation.x=0; RL.rotation.x=0;
+
+    if(state==='toPodium'){
+      cg.rotation.y+=(0-cg.rotation.y)*0.1;
+      LA.rotation.z=1.1;
+      RA.rotation.z=-(0.4+Math.sin(t*2)*0.3);
+      RA.rotation.x=Math.sin(t*1.5)*0.2;
+      cg.position.y=Math.sin(t*2)*0.03;
+      bodyM.position.y=0.7+Math.sin(t*3)*0.015;
+      leafM.rotation.y=Math.sin(t*2)*0.25;
+
+      if(!podiumReached && pendingIdx>=0){
+        podiumReached=true;
+        state='presenting';
+        openPanel(pendingIdx);
+        pendingIdx=-1;
+      }
+
+    } else if(state==='presenting'){
+      cg.rotation.y+=(0-cg.rotation.y)*0.08;
+      LA.rotation.z=1.1;
+      RA.rotation.z=-(0.4+Math.sin(t*2)*0.3);
+      RA.rotation.x=Math.sin(t*1.5)*0.2;
+      cg.position.y=Math.sin(t*2)*0.035;
+      bodyM.position.y=0.7+Math.sin(t*3)*0.015;
+      leafM.rotation.y=Math.sin(t*2)*0.25;
+
+    } else {
+      /* wander idle */
+      cg.position.y=Math.sin(t*1.8)*0.03;
+      bodyM.position.y=0.7;
+      LA.rotation.z=1.1; RA.rotation.z=-1.1;
+      LA.rotation.x=0;   RA.rotation.x=0;
+      wIdx=(wIdx+1)%WPTS.length;
+      dest=WPTS[wIdx].clone();
+    }
+  }
+
+  /* bubble 3D→2D */
+  if(bub.style.opacity==='1'){
+    const p=cg.position.clone(); p.y+=2.1;
+    p.project(camera);
+    bub.style.left=((p.x*.5+.5)*innerWidth)+'px';
+    bub.style.top =((-p.y*.5+.5)*innerHeight-8)+'px';
+  }
+
+  /* camera sway */
+  camera.position.x=Math.sin(t*0.12)*1.2;
+  camera.position.z=17+Math.cos(t*0.1)*0.5;
+  camera.position.y=8+Math.sin(t*0.08)*0.25;
+  camera.lookAt(0,1.5,-2);
+
+  renderer.render(scene,camera);
+}
+animate();
+
+/* kick off */
+setTimeout(()=>{
+  state='toWander';
+  dest=WPTS[0].clone();
+  setTimeout(()=>sendToPodium(0),700);
+  setTimeout(()=>{ locked=false; },2000);
+},300);
+</script>
+</body>
+</html>
